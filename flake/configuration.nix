@@ -253,9 +253,11 @@ in {
     git-buildpackage
     google-chrome
     gnumake
+    home-manager
     jq
     libreoffice-fresh
     mpv
+    ptyxis
     quilt
     shellcheck
     smplayer

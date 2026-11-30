@@ -140,7 +140,7 @@
     };
     "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/console" = {
       binding = "<Super>Return";
-      command = "kgx";
+      command = "ptyxis";
       name = "Console";
     };
     "org/gnome/shell/keybindings" = {
