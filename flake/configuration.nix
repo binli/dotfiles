@@ -6,17 +6,6 @@
 
 let
   unstable = import <nixos-unstable> { config = { allowUnfree = true; }; };
-  # Temporary workaround for the opencode 2.2.5 node_modules hash mismatch.
-  # Stop overriding automatically when unstable updates the version or hash.
-  #opencode = unstable.opencode.overrideAttrs (old: {
-  #  node_modules =
-  #    if old.version == "2.2.5"
-  #      && old.node_modules.outputHash == "sha256-xfOVcw1+waLVNhFDwzOtzxrUSQEogvn88YomydOlhwc="
-  #    then old.node_modules.overrideAttrs (_: {
-  #      outputHash = "sha256-prx9dX7kUvs/E3zopkaPk5LXh3xJAy5sZeum/W8L7cA=";
-  #    })
-  #    else old.node_modules;
-  #});
 in {
   imports =
     [ # Include the results of the hardware scan.
@@ -49,15 +38,7 @@ in {
 
     # Select the appropriate driver version for your specific GPU.
     # NixOS 26.05 introduces `hardware.nvidia.branch` as a choice helper.
-    #branch = "production";
-    package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
-      version = "595.99.02";
-      sha256_64bit = "sha256-6HR3lYv3YwcFSTJL1a1slI66btIQ5EAFs+/4SUD24ew=";
-      sha256_aarch64 = "sha256-CCqHZTN2KNOZ4yZp2rDcuRJp9pHfRw47k4m4dWnS/2w=";
-      openSha256 = "sha256-T36x/jx8yQ8l3LFp1rZIrTfcSwbGy8YSAvXOUSptpb4=";
-      settingsSha256 = "sha256-GYCcnxfKPrTCrsmd25sMyzfC5cqJQJx0c31haooyTYM=";
-      persistencedSha256 = "sha256-VyKtF/HdHPQrHHK6opSO69M72LmnGZtauuchj9uuje8=";
-    };
+    branch = "stable";
   };
 
   networking.hostName = "Yarara"; # Define your hostname.
@@ -244,6 +225,7 @@ in {
   environment.systemPackages = with pkgs; [
   #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
   #  wget
+    acpica-tools
     debian-devscripts
     dpkg
     edid-decode
@@ -314,6 +296,6 @@ in {
   # this value at the release version of the first install of this system.
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "26.05"; # Did you read the comment?
+  system.stateVersion = "26.11"; # Did you read the comment?
 
 }
