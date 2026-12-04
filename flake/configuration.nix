@@ -41,7 +41,7 @@ in {
     branch = "stable";
   };
 
-  networking.hostName = "Yarara"; # Define your hostname.
+  networking.hostName = "Zokor"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
@@ -155,7 +155,7 @@ in {
     enable = true;
     nssmdns4 = true;
     openFirewall = true;
-    publish.enable = true;
+    settings.publish.disable-publishing = false;
   };
 
   # Enable sound with pipewire.
@@ -237,7 +237,7 @@ in {
     gnumake
     home-manager
     jq
-    libreoffice-fresh
+    libreoffice
     mpv
     ptyxis
     quilt
