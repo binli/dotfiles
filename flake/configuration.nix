@@ -56,7 +56,7 @@ in {
   networking.nftables.enable = true;
 
   virtualisation.incus = {
-    enable = true;
+    enable = false;
     preseed = {
       networks = [
         {
