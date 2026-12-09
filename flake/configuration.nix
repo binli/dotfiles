@@ -218,7 +218,7 @@ in {
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
-  hardware.bluetooth.enable = false;
+  hardware.bluetooth.enable = true;
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
