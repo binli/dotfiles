@@ -3,6 +3,21 @@ Usage
 make noble
 make run-noble
 
+Resolute (Ubuntu 26.04)
+-----------------------
+
+- `make run-resolute-keep` keeps the container and any packages you install
+  in it. After `exit`, run the same command to reopen it. The first run uses
+  the existing `deb:resolute` image or builds it if needed.
+- `make run-resolute` starts a disposable session. Docker removes that
+  container on exit, leaving the image and the saved container alone.
+- `make remove-resolute` deletes the saved container after you exit it.
+  This discards packages installed in that container, but leaves the image
+  and files in bind mounts (such as `/source`) alone.
+
+Rebuilding `deb:resolute` does not update the saved container. To start over
+with the rebuilt image, remove the saved container and run `make run-resolute-keep` again.
+
 Chives on Resolute
 ------------------
 
