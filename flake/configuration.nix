@@ -13,16 +13,21 @@ in {
     ];
 
   # Bootloader.
-  boot.loader.systemd-boot.enable = true;
+  boot.loader.systemd-boot.enable = false;
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader.grub = {
+    enable = true;
+    default = "0";
+    device = "nodev";
+    efiSupport = true;
+    useOSProber = true;
+  };
 
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
-  #boot.kernelPackages = pkgs.linuxPackages_7_1;
 
   # Enable graphics driver support
   hardware.graphics.enable = true;
-  # Tell X11 and Wayland to use the NVIDIA driver
   services.xserver.videoDrivers = ["nvidia"];
   hardware.nvidia = {
     # Modesetting is required for Wayland and compositors
@@ -42,7 +47,6 @@ in {
   };
 
   networking.hostName = "Zokor"; # Define your hostname.
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
@@ -53,7 +57,7 @@ in {
   networking.networkmanager.plugins = with pkgs; [
     networkmanager-openvpn
   ];
-  networking.nftables.enable = true;
+  networking.nftables.enable = false;
 
   virtualisation.incus = {
     enable = false;
