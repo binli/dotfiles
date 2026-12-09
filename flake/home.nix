@@ -276,6 +276,7 @@
       controlMaster = "auto";
       controlPersist = "5m";
       StrictHostKeyChecking = "no";
+      LogLevel = "ERROR";
     };
     settings."*.local 10.106.*.*" = {
       User = "ubuntu";
