@@ -243,7 +243,6 @@ in {
     jq
     libreoffice
     mpv
-    ptyxis
     quilt
     shellcheck
     smplayer
