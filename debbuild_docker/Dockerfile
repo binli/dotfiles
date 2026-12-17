@@ -1,7 +1,7 @@
 ARG UBUNTU_VERSION=26.04
 
-FROM docker.m.daocloud.io/library/ubuntu:${UBUNTU_VERSION}
-#FROM ubuntu:${UBUNTU_VERSION}
+#FROM docker.m.daocloud.io/library/ubuntu:${UBUNTU_VERSION}
+FROM ubuntu:${UBUNTU_VERSION}
 
 ARG USERNAME=ubuntu
 

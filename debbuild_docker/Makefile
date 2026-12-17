@@ -59,7 +59,7 @@ run-chives: chives
 		-v /work/init/oem-scripts:/home/ubuntu/.config/oem-scripts \
 		-v /source:/source \
 		-v /work/init/dotfiles_c/pes/config:/home/ubuntu/.pes/config \
-		-v /work/source/oem/oem-archive:/home/ubuntu/.pes/repo/oem-archive \
+		-v /work/source/oem/oem-archive-production:/home/ubuntu/.pes/repo/oem-archive \
 		--mount "type=bind,src=$(CHIVES_ENV_FILE),dst=/home/ubuntu/.pes/chives.env,readonly" \
 		deb:resolute-chives
 
