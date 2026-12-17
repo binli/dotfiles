@@ -55,7 +55,6 @@
     # ".screenrc".source = dotfiles/screenrc;
     ".config/github-copilot/apps.json".source = "${dotfiles_c}/config/github-copilot/apps.json";
     ".config/rclone/rclone.conf".source = "${dotfiles_c}/config/rclone/rclone.conf";
-    ".gitconfig_ubuntu".source = "${dotfiles}/gitconfig_ubuntu";
     ".gitconfig_canonical".source = "${dotfiles_c}/gitconfig_canonical";
     ".sesame".source = "${dotfiles_c}/sesame";
     ".ssh/authorized_keys".source = "${dotfiles_c}/ssh/authorized_keys";
@@ -170,7 +169,7 @@
     enable = true;
     settings = {
       user.name = "Bin Li";
-      user.email = "libin3479@gmail.com";
+      user.email = "binli@ubuntu.com";
       alias.st = "status";
       alias.ca = "commit --trailer \"Assisted-by\:\ GPT-6.2 Sol\"";
       alias.csa = "commit --signoff --trailer \"Assisted-by\:\ GPT-6.2 Sol\"";
@@ -189,22 +188,6 @@
       signByDefault = true;
     };
     includes = [
-      {
-        condition = "gitdir:/source/ubuntu/";
-        path = "~/.gitconfig_ubuntu";
-      }
-      {
-        condition = "gitdir:/source/gits/canonical/";
-        path = "~/.gitconfig_ubuntu";
-      }
-      {
-        condition = "gitdir:/source/oem/";
-        path = "~/.gitconfig_ubuntu";
-      }
-      {
-        condition = "gitdir:/source/sutton/";
-        path = "~/.gitconfig_ubuntu";
-      }
       {
         condition = "gitdir:/source/kernel/";
         path = "~/.gitconfig_canonical";
