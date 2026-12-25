@@ -240,17 +240,17 @@ in {
     google-chrome
     gnumake
     home-manager
-    jq
+    #jq
     libreoffice
     mpv
-    quilt
+    #quilt
     shellcheck
     smplayer
     wl-clipboard
 
-    unstable.github-copilot-cli
-    unstable.opencode
-    unstable.black
+    #unstable.github-copilot-cli
+    #unstable.opencode
+    #unstable.black
     (unstable.python3.withPackages (ps: with ps; [
       flake8
       jinja2
@@ -279,6 +279,11 @@ in {
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
   services.fwupd.enable = true;
+  services.ollama = {
+    enable = true;
+    package = unstable.ollama-cuda;
+    home = "/work/ollama";
+  };
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];

@@ -1,6 +1,8 @@
 { config, pkgs, lib, ... }:
 
-{
+let
+  unstable = import <nixos-unstable> { config = { allowUnfree = true; }; };
+in {
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
   home.username = "binli";
@@ -24,10 +26,18 @@
     cloudflared
     foliate
     gh
+    jq
+    mermaid-cli
+    meson
     oath-toolkit
+    quilt
     rclone
     ripgrep
     tmux
+    transmission_4-gtk
+
+    unstable.opencode
+    unstable.black
 
     # # It is sometimes useful to fine-tune packages, for example, by applying
     # # overrides. You can do that directly here, just don't forget the
@@ -203,6 +213,7 @@
       copilot-vim
       vim-dirdiff
       vim-surround
+      vim-mediawiki-editor
     ];
     settings = {
       backupdir = [ "/tmp/vimbk/" ];
