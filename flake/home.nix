@@ -33,6 +33,9 @@ in {
     quilt
     rclone
     ripgrep
+    mpv
+    smplayer
+    shellcheck
     tmux
     transmission_4-gtk
 
@@ -282,6 +285,6 @@ in {
       ProxyCommand = "/nix/store/*-cloudflared-*/bin/cloudflared access ssh --hostname %h";
     };
   };
-  # Let Home Manager install and manage itself.
-  programs.home-manager.enable = true;
+  # Use the Home Manager CLI from configuration.nix, which includes its source path.
+  programs.home-manager.enable = false;
 }

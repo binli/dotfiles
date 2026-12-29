@@ -240,17 +240,9 @@ in {
     google-chrome
     gnumake
     home-manager
-    #jq
     libreoffice
-    mpv
-    #quilt
-    shellcheck
-    smplayer
     wl-clipboard
-
-    #unstable.github-copilot-cli
-    #unstable.opencode
-    #unstable.black
+    # (builtins.removeAttrs (unstable.python3.withPackages (ps: with ps; [
     (unstable.python3.withPackages (ps: with ps; [
       flake8
       jinja2
@@ -259,6 +251,7 @@ in {
       pyyaml
       requests
     ]))
+    # ])) [ "doc" ])
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
